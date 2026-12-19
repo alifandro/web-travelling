@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Nusantara - Ultimate Travel Experience</title>
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette Terkini & Warna Request */
+            --sage-primary: #5A8F76;
+            --sage-dark: #2B473A;
+            --mint-fresh: #25fe3b;        /* Neon Green */
+            --lavender-blue: #e3e4fa;     /* Lavender Blue */
+            --purple-violet: #a725fe;     /* Electric Violet */
+            --neon-pink: #fe257c;         /* Neon Pink */
+            --bg-fresh-light: #f7f6fd;     /* Soft Lavender Tint */
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+            color: #212529;
+        }
+
+        /* Override Custom Primary & Accent Styles */
+        .btn-primary {
+            background-color: var(--purple-violet) !important;
+            border-color: var(--purple-violet) !important;
+            color: #ffffff !important;
+        }
+        .btn-primary:hover {
+            background-color: #891bd8 !important;
+            border-color: #891bd8 !important;
+            box-shadow: 0 8px 25px rgba(167, 37, 254, 0.4);
+        }
+        .btn-outline-primary {
+            color: var(--purple-violet) !important;
+            border-color: var(--purple-violet) !important;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--purple-violet) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 15px rgba(167, 37, 254, 0.3);
+        }
+        .text-primary {
+            color: var(--purple-violet) !important;
+        }
+        .bg-primary {
+            background-color: var(--purple-violet) !important;
+        }
+        .bg-lavender {
+            background-color: var(--lavender-blue) !important;
+        }
+        .bg-fresh-tertiary {
+            background-color: var(--bg-fresh-light);
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(23, 20, 38, 0.92) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Hero Parallax Overlay */
+        .hero-section {
+            background: linear-gradient(180deg, rgba(23, 18, 38, 0.75) 0%, rgba(23, 18, 38, 0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            min-height: 90vh;
+        }
+
+        /* Advanced Card Animations */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 35px rgba(167, 37, 254, 0.2) !important;
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-img-wrapper img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .hover-lift:hover .card-img-wrapper img {
+            transform: scale(1.12) rotate(1deg);
+        }
+
+        /* Feature & Facility Card Glow */
+        .feature-card, .facility-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(167, 37, 254, 0.15);
+            background-color: var(--lavender-blue);
+        }
+        .feature-card:hover, .facility-card:hover {
+            background: var(--purple-violet) !important;
+            color: #ffffff !important;
+            transform: translateY(-5px);
+        }
+        .feature-card:hover .feature-icon, .facility-card:hover .facility-icon {
+            background: var(--mint-fresh) !important;
+            color: #0d2800 !important;
+        }
+
+        /* Dynamic Badges */
+        .badge-neon-green {
+            background-color: var(--mint-fresh);
+            color: #0b3823;
+            font-weight: 800;
+        }
+        .badge-lavender {
+            background-color: var(--lavender-blue);
+            color: #3b3c88;
+            font-weight: 700;
+        }
+        .badge-pink {
+            background-color: var(--neon-pink);
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            border-left: 4px solid var(--purple-violet);
+        }
+
+        /* Footer Links */
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover {
+            color: var(--mint-fresh);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Bar -->
+    <div class="py-2 text-center small fw-bold text-white" style="background: linear-gradient(90deg, var(--sage-dark), var(--purple-violet));">
+        <i class="bi bi-stars me-1" style="color: var(--mint-fresh);"></i> Promo Liburan Spesial: Gunakan Kode <span class="badge badge-pink px-2 py-1 ms-1">FRESH2026</span> Diskon 25%!
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top glass-nav py-3">
+        <div class="container">
+            <a class="navbar-brand fw-extrabold text-white fs-3 d-flex align-items-center" href="#">
+                <span class="p-2 rounded-3 me-2 fs-5 d-inline-flex text-dark" style="background: var(--mint-fresh);"><i class="bi bi-compass"></i></span>
+                Jelajah<span style="color: var(--neon-pink);">.id</span>
+            </a>
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <a href="#cta" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm d-none d-sm-inline-block">
+                    Pesan Sekarang
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold px-3" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50 fw-semibold px-3" href="#tentang-kami">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50 fw-semibold px-3" href="#keunggulan">Keunggulan</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50 fw-semibold px-3" href="#fasilitas">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50 fw-semibold px-3" href="#testimoni">Testimoni</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50 fw-semibold px-3" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50 fw-semibold px-3" href="#blog">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header id="beranda" class="hero-section d-flex align-items-center text-white text-center">
+        <div class="container py-5" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <span class="badge badge-neon-green px-3 py-2 rounded-pill mb-3 shadow-sm" data-aos="fade-down">
+                        <i class="bi bi-leaf-fill me-1"></i> Eco & Colorful Travel Experience
+                    </span>
+                    <h1 class="display-3 fw-extrabold mb-3 lh-sm">Jelajahi Keindahan Dunia Penuh Warna</h1>
+                    <p class="lead text-white-50 mb-4 fs-5">Nikmati liburan seru dengan tempat terindah, panduan lokal profesional, dan biaya transparan.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#cta" class="btn btn-primary btn-lg rounded-pill px-4 py-3 fs-6 fw-bold shadow-lg">Mulai Petualangan Anda</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. SECTION TENTANG KAMI -->
+    <section id="tentang-kami" class="py-5 my-4">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=800&q=80" alt="Tentang Jelajah.id" class="img-fluid rounded-4 shadow-lg">
+                        <div class="position-absolute bottom-0 end-0 bg-primary text-white p-4 rounded-4 shadow me-n3 mb-n3 d-none d-md-block">
+                            <h3 class="fw-bold mb-0">10+ Tahun</h3>
+                            <small>Pengalaman Wisata</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <span class="text-primary fw-bold text-uppercase small"><i class="bi bi-info-circle me-1"></i> Mengenal Kami</span>
+                    <h2 class="fw-bold display-6 mb-3">Mitra Setia Perjalanan Impian Anda</h2>
+                    <p class="text-secondary mb-3">
+                        <strong>Jelajah.id</strong> adalah agen perjalanan terpercaya yang berdedikasi untuk memberikan pengalaman wisata luar biasa di destinasi terbaik Indonesia maupun mancanegara.
+                    </p>
+                    <p class="text-secondary mb-4">
+                        Kami percaya bahwa setiap perjalanan harus memberikan kesan mendalam. Dengan tim pemandu lokal profesional, pilihan destinasi yang terkurasi, serta layanan penuh keramahan, kami siap mewujudkan petualangan impian Anda.
+                    </p>
+                    <div class="row g-3 pt-2">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="p-3 bg-lavender rounded-circle text-primary fs-4"><i class="bi bi-people-fill"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">15.000+</h5>
+                                    <small class="text-secondary">Wisatawan Puas</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="p-3 bg-lavender rounded-circle text-primary fs-4"><i class="bi bi-map-fill"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">50+</h5>
+                                    <small class="text-secondary">Pilihan Destinasi</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION KEUNGGULAN KAMI -->
+    <section id="keunggulan" class="py-5 bg-fresh-tertiary">
+        <div class="container my-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold text-uppercase small">Keunggulan Utama</span>
+                <h2 class="fw-bold">Mengapa Memilih Jelajah.id?</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card p-4 rounded-4 shadow-sm h-100 text-center">
+                        <div class="feature-icon bg-primary text-white fs-2 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Garansi Keamanan</h5>
+                        <p class="text-secondary small mb-0">Perjalanan Anda terjamin aman dengan asuransi penuh dan agen berpengalaman.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card p-4 rounded-4 shadow-sm h-100 text-center">
+                        <div class="feature-icon bg-primary text-white fs-2 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Harga Transparan</h5>
+                        <p class="text-secondary small mb-0">Tanpa biaya rahasia. Dapatkan penawaran jujur dengan standar kenyamanan terbaik.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card p-4 rounded-4 shadow-sm h-100 text-center">
+                        <div class="feature-icon bg-primary text-white fs-2 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Layanan Bantuan 24/7</h5>
+                        <p class="text-secondary small mb-0">Tim customer service siap melayani pertanyaan dan kebutuhan wisata Anda kapan saja.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECTION FASILITAS -->
+    <section id="fasilitas" class="py-5">
+        <div class="container my-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold text-uppercase small"><i class="bi bi-stars me-1"></i> Layanan Terbaik</span>
+                <h2 class="fw-bold">Fasilitas Lengkap Perjalanan Anda</h2>
+                <p class="text-secondary">Segala kebutuhan liburan Anda telah kami siapkan dengan standar terbaik</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="facility-card p-4 rounded-4 text-center h-100">
+                        <div class="facility-icon bg-primary text-white fs-3 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-bus-front"></i>
+                        </div>
+                        <h6 class="fw-bold mb-2">Transportasi Nyaman</h6>
+                        <p class="text-secondary extra-small mb-0">Armada AC bersih & diverifikasi berkala.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="facility-card p-4 rounded-4 text-center h-100">
+                        <div class="facility-icon bg-primary text-white fs-3 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-building font-bold"></i>
+                        </div>
+                        <h6 class="fw-bold mb-2">Hotel Bintang 4+</h6>
+                        <p class="text-secondary extra-small mb-0">Akomodasi berstandar tinggi & strategis.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="facility-card p-4 rounded-4 text-center h-100">
+                        <div class="facility-icon bg-primary text-white fs-3 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h6 class="fw-bold mb-2">Tour Guide Lokal</h6>
+                        <p class="text-secondary extra-small mb-0">Pemandu lokal profesional & ramah.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="facility-card p-4 rounded-4 text-center h-100">
+                        <div class="facility-icon bg-primary text-white fs-3 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        <h6 class="fw-bold mb-2">Makan & Kuliner</h6>
+                        <p class="text-secondary extra-small mb-0">Menu kuliner lokal khas & terjamin kebersihannya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECTION TESTIMONI -->
+    <section id="testimoni" class="py-5 bg-fresh-tertiary">
+        <div class="container my-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold text-uppercase small"><i class="bi bi-chat-quote me-1"></i> Kata Mereka</span>
+                <h2 class="fw-bold">Testimoni Wisatawan</h2>
+                <p class="text-secondary">Pengalaman nyata dari pelanggan yang telah berlibur bersama Jelajah.id</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white testimonial-card">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small mb-4">"Pengalaman trip ke Nusa Penida sungguh luar biasa! Tour guide-nya ramah sekali dan sangat membantu saat mengambil foto-foto keren."</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" class="rounded-circle" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="fw-bold mb-0">Anisa Rahma</h6>
+                                <small class="text-muted">Trip Nusa Penida</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white testimonial-card">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small mb-4">"Semua jadwal sangat teratur. Mulai dari penjemputan bandara sampai penginapan semuanya berkelas. Sukses terus Jelajah.id!"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="rounded-circle" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="fw-bold mb-0">Budi Santoso</h6>
+                                <small class="text-muted">Trip Gunung Bromo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white testimonial-card">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small mb-4">"Liburan keluarga ke Italia jadi sangat nyaman tanpa perlu pusing mikirin itinerary. Semuanya dihandle dengan sangat profesional."</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="rounded-circle" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="fw-bold mb-0">Siti Lestari</h6>
+                                <small class="text-muted">Trip Europe Tour</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECTION FAQ -->
+    <section id="faq" class="py-5">
+        <div class="container my-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold text-uppercase small"><i class="bi bi-question-circle me-1"></i> Pertanyaan Populer</span>
+                <h2 class="fw-bold">FAQ (Frequently Asked Questions)</h2>
+                <p class="text-secondary">Punya pertanyaan seputar layanan kami? Temukan jawabannya di bawah ini</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="accordion accordion-flush rounded-4 shadow-sm border p-3 bg-white" id="faqAccordion">
+                        <div class="accordion-item border-0 border-bottom">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button fw-bold text-dark bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Bagaimana cara memesan paket liburan di Jelajah.id?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary small">
+                                    Anda cukup mengklik tombol <strong>Pesan Sekarang</strong> atau menghubungi kami via WhatsApp. Tim kami akan memberikan detail paket dan membantu pemesanan Anda.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-0 border-bottom">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed fw-bold text-dark bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Apakah harga yang tertera sudah termasuk asuransi perjalanan?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary small">
+                                    Ya, seluruh paket perjalanan di Jelajah.id sudah mencakup asuransi perjalanan dasar untuk memastikan keamanan Anda.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed fw-bold text-dark bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Apakah bisa melakukan penyesuaian (custom) jadwal & destinasi?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary small">
+                                    Sangat bisa! Kami menyediakan layanan <i>Custom Tour</i> khusus untuk rombongan atau keluarga sesuai permintaan Anda.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SECTION ARTIKEL/BLOG -->
+    <section id="blog" class="py-5 bg-fresh-tertiary">
+        <div class="container my-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold text-uppercase small"><i class="bi bi-journal-richtext me-1"></i> Blog & Panduan</span>
+                <h2 class="fw-bold">Tips & Artikel Perjalanan</h2>
+                <p class="text-secondary">Inspirasi dan wawasan segar untuk persiapan liburan impian Anda</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift bg-white">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Tips Packing">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge badge-lavender">Tips Wisata</span>
+                                <small class="text-secondary">• 5 Min Read</small>
+                            </div>
+                            <h5 class="fw-bold mb-3">10 Barang Wajib Dibawa Saat Solo Traveling</h5>
+                            <p class="text-secondary small mb-3">Mulai dari adapter universal hingga asuransi digital, simak daftar barang krusial berikut ini...</p>
+                            <span class="text-primary fw-bold extra-small">Baca Selengkapnya <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift bg-white">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Waktu Terbaik Bali">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge badge-lavender">Panduan Destinasi</span>
+                                <small class="text-secondary">• 4 Min Read</small>
+                            </div>
+                            <h5 class="fw-bold mb-3">Kapan Waktu Terbaik Berkunjung ke Bali?</h5>
+                            <p class="text-secondary small mb-3">Hindari musim hujan dan dapatkan cuaca cerah terbaik untuk foto instagramable di Kelingking Beach...</p>
+                            <span class="text-primary fw-bold extra-small">Baca Selengkapnya <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift bg-white">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Budget Travel">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge badge-lavender">Hemat Budget</span>
+                                <small class="text-secondary">• 6 Min Read</small>
+                            </div>
+                            <h5 class="fw-bold mb-3">Rahasia Mendapatkan Tiket Pesawat Murah 2026</h5>
+                            <p class="text-secondary small mb-3">Strategi memilih hari pemesanan dan memanfaatkan poin promo travel agent untuk hemat hingga 40%...</p>
+                            <span class="text-primary fw-bold extra-small">Baca Selengkapnya <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SECTION CTA (CALL TO ACTION) -->
+    <section id="cta" class="py-5" style="background: linear-gradient(135deg, var(--sage-dark), var(--purple-violet));">
+        <div class="container my-4 text-center text-white" data-aos="zoom-in">
+            <h2 class="display-5 fw-bold mb-3">Siap Memulai Petualangan Seru Anda?</h2>
+            <p class="lead text-white-50 mb-4 max-w-2xl mx-auto">Dapatkan potongan khusus hingga 25% untuk pemesanan rombongan bulan ini. Konsultasikan liburan impian Anda gratis!</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold border-0 shadow-lg" style="background: var(--mint-fresh) !important; color: #0b3823 !important;">
+                    <i class="bi bi-whatsapp me-2"></i>Hubungi via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER (4 KOLOM) -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <!-- Kolom 1: Perusahaan -->
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand fw-extrabold text-white fs-3 d-flex align-items-center mb-3" href="#">
+                        <span class="p-2 rounded-3 me-2 fs-5 d-inline-flex text-dark" style="background: var(--mint-fresh);"><i class="bi bi-compass"></i></span>
+                        Jelajah<span style="color: var(--neon-pink);">.id</span>
+                    </a>
+                    <p class="text-white-50 small mb-3">Platform agen perjalanan terpercaya untuk menjelajahi keindahan Indonesia dan dunia dengan kenyamanan dan keamanan terbaik.</p>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#" class="text-white-50 hover-text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white-50 hover-text-white"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white-50 hover-text-white"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white-50 hover-text-white"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Navigasi Cepat -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Navigasi</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="#beranda" class="footer-link">Beranda</a></li>
+                        <li><a href="#tentang-kami" class="footer-link">Tentang Kami</a></li>
+                        <li><a href="#keunggulan" class="footer-link">Keunggulan</a></li>
+                        <li><a href="#fasilitas" class="footer-link">Fasilitas</a></li>
+                        <li><a href="#testimoni" class="footer-link">Testimoni</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Layanan & Bantuan -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Layanan & Bantuan</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="#faq" class="footer-link">FAQ</a></li>
+                        <li><a href="#blog" class="footer-link">Blog & Artikel</a></li>
+                        <li><a href="#" class="footer-link">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="footer-link">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="footer-link">Pusat Bantuan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kontak Kami -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Hubungi Kami</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 text-white-50 mb-0">
+                        <li><i class="bi bi-geo-alt me-2 text-primary"></i>Jl. Sudirman No. 123, Jakarta</li>
+                        <li><i class="bi bi-telephone me-2 text-primary"></i>+62 812 3456 7890</li>
+                        <li><i class="bi bi-envelope me-2 text-primary"></i>info@jelajah.id</li>
+                        <li><i class="bi bi-clock me-2 text-primary"></i>Senin - Minggu 24 Jam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4">
+
+            <div class="row align-items-center small text-white-50">
+                <div class="col-md-6 text-center text-md-start">
+                    &copy; 2026 Jelajah.id. All rights reserved.
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <span>Designed for Ultimate Travel Experience</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Libraries JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi Animate On Scroll (AOS)
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>
